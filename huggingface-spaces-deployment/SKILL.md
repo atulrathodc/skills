@@ -2,6 +2,7 @@
 name: huggingface-spaces-deployment
 description: Deploy Docker, Gradio, Streamlit, and Static apps to Hugging Face Spaces — README.md app_port frontmatter, protected/private visibility by default, Bearer-authenticated health probing, UID 1000 non-root containers, Space Secrets, and orphan-branch pushes.
 allowed-tools: Bash, Read, Grep, Glob, Edit, Write
+aliases: [hf-spaces, hf-deploy, huggingface-spaces]
 ---
 
 # Hugging Face Spaces Deployment

@@ -1,4 +1,3 @@
-───
 ---
 name: grpo
 description: "Group Relative Policy Optimization: RL with group-normalized rewards, no value network."

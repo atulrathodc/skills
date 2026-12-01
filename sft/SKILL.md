@@ -1,4 +1,3 @@
-───
 ---
 name: sft
 description: "Supervised fine-tuning: teach a base model to follow instructions / chat / format."

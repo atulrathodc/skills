@@ -1,4 +1,3 @@
-───
 ---
 name: kto
 description: KTO (Kahneman-Tversky Optimization) — align from unpaired binary desirable/undesirable labels, no preference pairs needed.

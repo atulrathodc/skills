@@ -2,6 +2,7 @@
 name: gradio-app
 description: Build, debug, and deploy Gradio Python applications (port 7860) — Blocks vs Interface, server_name 0.0.0.0, queuing and concurrency limits, state isolation, file upload safety, and Hugging Face Spaces deployment.
 allowed-tools: Bash, Read, Grep, Glob, Edit, Write
+aliases: [gradio]
 ---
 
 # Gradio App

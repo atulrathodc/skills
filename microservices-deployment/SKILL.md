@@ -2,6 +2,7 @@
 name: microservices-deployment
 description: Deploy N-service multi-app parent folders cleanly — dependency-ordered rollout, cross-service URL and env config mapping, multi-origin CORS, health-gated promotion, and coordinated rollback.
 allowed-tools: Bash, Read, Grep, Glob, Edit, Write
+aliases: [microservices, microservices-deploy]
 ---
 
 # Microservices Deployment

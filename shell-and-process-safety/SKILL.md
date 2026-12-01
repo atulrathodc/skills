@@ -2,6 +2,7 @@
 name: shell-and-process-safety
 description: Execute shell commands and manage background processes safely — non-interactive flags, avoiding hanging pagers/prompts, port-conflict resolution, PID cleanup for dev servers, bounded output/timeouts, and destructive-command guards.
 allowed-tools: Bash, Read, Grep, Glob
+aliases: [shell-safety, process-safety]
 ---
 
 # Shell and Process Safety

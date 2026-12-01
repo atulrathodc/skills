@@ -2,6 +2,7 @@
 name: api-contract-testing
 description: Verify HTTP and RPC API contracts across services and clients — status codes, JSON schemas, error envelopes, pagination, auth headers, backward compatibility, and OpenAPI/schema drift detection.
 allowed-tools: Bash, Read, Grep, Glob, Edit, Write
+aliases: [contracts, contract-testing]
 ---
 
 # API Contract Testing

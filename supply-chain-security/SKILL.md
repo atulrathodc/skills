@@ -2,6 +2,7 @@
 name: supply-chain-security
 description: Secure software supply chains across dependencies, builds, and containers — CVE/SBOM generation (CycloneDX/SPDX), lockfile integrity, install-script and typosquat defense, pinned SHAs/digests, provenance, and safe upgrades.
 allowed-tools: Bash, Read, Grep, Glob, Edit, Write
+aliases: [sbom, cve, supply-chain]
 ---
 
 # Supply-Chain Security

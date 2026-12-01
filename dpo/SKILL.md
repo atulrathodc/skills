@@ -1,4 +1,3 @@
-───
 ---
 name: dpo
 description: "Direct preference optimization: align a model from preference pairs without a reward model/RL loop."

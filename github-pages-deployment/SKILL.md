@@ -2,6 +2,7 @@
 name: github-pages-deployment
 description: Deploy static sites and SPAs cleanly to GitHub Pages — Actions actions/deploy-pages vs gh-pages branch, subpath base URLs (/<repo>/), custom domain CNAME, .nojekyll, SPA 404.html fallback, and live URL verification.
 allowed-tools: Bash, Read, Grep, Glob, Edit, Write
+aliases: [gh-pages, github-pages]
 ---
 
 # GitHub Pages Deployment

@@ -2,6 +2,7 @@
 name: mutation-testing
 description: Measure and strengthen test suite quality with mutation testing (/mutate) — Stryker, mutmut, PIT, cargo-mutants, targeting critical modules and changed files, killing surviving mutants, and distinguishing equivalent mutants.
 allowed-tools: Bash, Read, Grep, Glob, Edit, Write
+aliases: [mutate, mutation]
 ---
 
 # Mutation Testing

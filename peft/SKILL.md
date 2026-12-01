@@ -1,4 +1,3 @@
-───
 ---
 name: peft
 description: Parameter-efficient fine-tuning — frozen base + small trainable adapters (LoRA, DoRA, prefix) with big LR and low memory.

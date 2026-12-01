@@ -2,6 +2,7 @@
 name: release-and-versioning
 description: Plan, version, and ship software releases cleanly (/release) — Semantic Versioning, Conventional Commits, automated changelogs, lockstep manifest bumps, annotated git tags, pre-release channels, and release verification.
 allowed-tools: Bash, Read, Grep, Glob, Edit, Write
+aliases: [semver, versioning, release]
 ---
 
 # Release and Versioning

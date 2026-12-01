@@ -1,4 +1,3 @@
-───
 ---
 name: simpo
 description: SimPO (Simple Preference Optimization) — reference-free preference alignment with a length-normalized implicit reward and target margin.

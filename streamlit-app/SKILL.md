@@ -2,6 +2,7 @@
 name: streamlit-app
 description: Build, debug, and deploy Streamlit Python applications (port 8501) — rerun execution model, st.session_state, @st.cache_data vs @st.cache_resource, headless 0.0.0.0 binding, health checks, and Hugging Face Spaces deployment.
 allowed-tools: Bash, Read, Grep, Glob, Edit, Write
+aliases: [streamlit]
 ---
 
 # Streamlit App

@@ -2,6 +2,7 @@
 name: next-js-app
 description: Build, run, and debug Next.js apps — App vs Pages Router, SSR/SSG, dev/build/start, route and API-route files, rewrites.
 allowed-tools: Bash, Read, Grep, Glob, Edit, Write
+aliases: [nextjs]
 ---
 
 # Next.js App

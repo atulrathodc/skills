@@ -2,6 +2,7 @@
 name: legacy-code-modernization
 description: Assess technical debt and modernize legacy codebases incrementally (/debt, /modernize) — characterization tests, strangler-fig migrations, major framework upgrades, prioritized debt roadmaps, and zero big-bang rewrites.
 allowed-tools: Bash, Read, Grep, Glob, Edit, Write
+aliases: [modernize, legacy]
 ---
 
 # Legacy Code Modernization

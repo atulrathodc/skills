@@ -1,4 +1,3 @@
-───
 ---
 name: orpo
 description: ORPO (Odds-Ratio Preference Optimization) — single-stage supervised + preference alignment with no reference model.
