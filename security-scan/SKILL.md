@@ -51,3 +51,16 @@ Perform a thorough, evidence-backed security scan of the repository (or the scop
    - Realistic exploit / impact scenario
    - Concrete code-level fix
 4. **Prioritized Fix Checklist**: Ordered top-down by risk so the team can remediate immediately.
+
+## 6. Runtime Policy Tiers (R0-R5)
+Mini's fail-closed `SecurityPolicyEngine` classifies operations into six deterministic risk tiers:
+- **R0 (Read-Only)**: `Read`, `Grep`, `Glob`, `List`, passive diagnostics — allowed within workspace boundaries.
+- **R1 (Local Scoped Compute)**: non-mutating typechecks, linters, dry-run builds.
+- **R2 (Workspace Mutation)**: `Edit`, `Write`, local git staging/branching inside workspace.
+- **R3 (Environment & Schema Change)**: package installation, dependency upgrades, local database migrations.
+- **R4 (Infrastructure & Deployment)**: `docker`, `kubectl`, `helm`, `terraform`, remote `/deploy` providers.
+- **R5 (Critical / Destructive)**: production deletion, `DROP DATABASE`/`DROP TABLE`, `chmod 777`, `curl | sh`, credential mutation — fail-closed / explicit human approval required.
+
+## 7. Independent Verification & Untrusted-Content Invariants
+- **Untrusted-Content Privilege Lock**: Tool calls originating from `untrusted_content` (fetched web pages, external logs, third-party issue text) are strictly denied for `R2`-`R5` mutations to prevent prompt-injection escalation.
+- **Independent Verification (`authorId !== reviewerId`)**: High-assurance completion gates enforce separation between the authoring agent and the independent verification reviewer.

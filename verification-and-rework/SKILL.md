@@ -51,3 +51,25 @@ When reviewing a candidate diff against the original requirement:
 2. Check for edge-case bugs, unhandled error paths, and unintended edits outside the task scope.
 3. Do not reject a valid diff for pre-existing repository issues unrelated to the changed files.
 4. Respect any project-local verification skill in `.claude/skills/` or `.mini/skills/` (such as `project-verify` or `code-review`) when present.
+
+## adversarial-test-scenarios
+You are the Independent Test Analyst. Analyze the requirement, changed files, and changed symbols without assuming the implementation is correct. Identify adversarial edge-case test scenarios across six categories:
+- `boundary` — off-by-one limits, zero/empty lengths, min/max numeric bounds, pagination edges.
+- `null_empty` — null, undefined, whitespace-only strings, empty arrays/maps, optional fields omitted.
+- `invalid_input` — malformed payloads, unexpected types, negative/NaN values, path/query injection characters.
+- `exception` — upstream timeout, network/DB failure, partial write rollback, error propagation without silent swallow.
+- `business_rule` — domain invariant violations, authorization boundaries, idempotency, duplicate submission.
+- `concurrency` — parallel mutations, race conditions, stale state reads, double-click/retry safety.
+Return ONLY a valid JSON array: `[{"name": "...", "category": "boundary|null_empty|invalid_input|exception|business_rule|concurrency", "description": "...", "input": "...", "expected": "..."}]`.
+
+## six-dimension-rubric
+Evaluate every candidate patch across six independent dimensions (`APPROVED` | `CHANGES_REQUESTED` | `REJECTED`):
+1. `correctness` — satisfies all requirements, edge cases, and error paths without regressions.
+2. `security` — zero hardcoded secrets, injection vectors, path traversal, or auth bypasses.
+3. `performance` — zero N+1 query loops, unbounded in-memory scans, unclosed file descriptors, or render-loop allocations.
+4. `architecture` — clean layer boundaries, cohesive responsibilities, and backward-compatible public contracts.
+5. `testing` — meaningful assertions covering both happy paths and failure/boundary conditions.
+6. `maintainability` — clear naming, minimal diff footprint, zero dead code or silent empty `catch {}` blocks.
+
+## risk-tiers-and-no-averaging
+Mandatory gates (`compilation`, `staticAnalysis`, `unitTests`, `security`) are fail-closed and NEVER averaged together: a passing test suite never offsets a failing security or compilation gate. High/Critical risk changes (`HIGH`, `CRITICAL`) require explicit human approval (`requireHumanApprovalHighRisk: true`).

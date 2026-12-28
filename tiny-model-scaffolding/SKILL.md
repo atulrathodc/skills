@@ -69,3 +69,44 @@ func main() {
 	fmt.Println("TODO: implement the task here")
 }
 ```
+
+## tiny-worker-job-header
+The plan is decided for you. Do NOT explore, list, glob, grep, or search — the file and structure are given. Do exactly this:
+1. Write '{{file}}' at the workspace root with this structure (replace the TODO with the real logic):
+~~~
+{{skeleton}}
+~~~
+2. Run '{{verify}}' to verify it.
+3. Only if it passes, call done().
+Never guess a path — the file goes at the root ".". Never done() without running the verify command.
+
+## tiny-verbatim-write
+Write `{{path}}` directly with the complete implementation matching the specification. Do not emit placeholder TODOs or shell redirections.
+
+## tiny-verbatim-edit
+Apply a single exact `Edit(path, old_string, new_string)` on `{{path}}` using verbatim surrounding lines from the file.
+
+## tiny-edit-write
+Apply this exact file write, then call done().
+File: {{target}}
+
+Write this content VERBATIM (replace the whole file):
+```
+{{content}}
+```
+Do not reformat, reindent, or "improve" it — the bytes must match.
+
+## tiny-edit-replace
+Apply this exact edit, then call done().
+File: {{target}}
+
+Find this text:
+```
+{{oldString}}
+```
+
+and replace it with EXACTLY this:
+```
+{{newString}}
+```
+Read the file to locate it, make the replacement ONCE, and do not change anything else.

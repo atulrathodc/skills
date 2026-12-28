@@ -24,3 +24,11 @@ Deploying to Hugging Face Spaces fails predictably when repos skip `README.md` Y
 - `gradio-app` — configuring Gradio apps on port 7860 for Spaces.
 - `streamlit-app` — configuring Streamlit apps on port 8501 for Spaces.
 - `env-secrets-management` — keeping HF tokens and secrets out of git and logs.
+
+## Mini HF Spaces Provider Diagnostics & Gotchas
+Follow these verified production rules from `HuggingFaceDeploymentProvider` (`src/deployment/providers/HuggingFaceDeploymentProvider.ts`):
+- **README YAML Frontmatter**: Always set `sdk: docker` and align `app_port` (default `7860`) with `EXPOSE` and runtime `PORT` binding on `0.0.0.0`.
+- **Visibility API Trap**: NEVER send `"private": true` alongside `"visibility": "protected"` in HF Hub Space creation/update payloads (causes HTTP 4xx rejection).
+- **Large & Binary File Rejection (`>10 MiB`)**: Exclude build artifacts, weights, and `.sqlite`/`.pack` caches via `.hfignore`, or configure Git LFS via `.gitattributes` before pushing.
+- **Non-Root UID 1000**: HF Spaces run containers as UID `1000`; write runtime caches, SQLite files, and uploads under `/tmp` or `chmod -R 777 /app/data`.
+- **Protected Cross-Origin Multi-Space Apps**: Browser `fetch()` cannot pass HF Space bearer tokens across origins. Route frontend API calls through a same-origin server-side proxy (e.g., Next.js `app/api/[...path]/route.ts`) that injects `Authorization: Bearer ${process.env.HF_TOKEN}` server-side.

@@ -4,6 +4,8 @@ description: Actionable rejection nudges served by the completion gatekeeper whe
 aliases: [done-gate-nudges, gatekeeper-nudges]
 triggers: [completion gate, done rejected, verify before done, missing deliverables]
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob
+user-invocable: false
+disable-model-invocation: true
 ---
 
 # Completion Gate Rejection Nudges
@@ -37,3 +39,9 @@ Runtime verification (headless browser / e2e) is OPTIONAL and could not be execu
 
 ## default
 ⚠ Verification is incomplete before done(). Run a build/test check and call done() again.
+
+## no-new-evidence-warning
+⚠ You re-attempted done() without running any new build, test, or runtime verification command since the previous rejection. Run a real verification command that produces fresh evidence before calling done() again.
+
+## no-new-evidence-critical
+⚠️ CRITICAL: You have called done() without producing new verification evidence. You MUST execute a verification command (e.g. tests, build, or syntax check with Bash) to produce concrete evidence before calling done() again. Calling done() repeatedly without new verification evidence will terminate execution.

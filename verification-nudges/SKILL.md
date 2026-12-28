@@ -4,6 +4,8 @@ description: Post-edit smoke check, regression test enforcement, and compile-fai
 aliases: [smoke-nudges, regression-nudges]
 triggers: [smoke check, regression check, compile error, post-edit verification]
 allowed-tools: Bash, Read, Edit
+user-invocable: false
+disable-model-invocation: true
 ---
 
 # Verification Nudges

@@ -24,3 +24,8 @@ aliases: [mutate, mutation]
 - `regression-guardrails` — locking fixes against future regressions.
 - `test-driven-development` — building strong assertions from the start.
 - `code-review` — reviewing test quality alongside production diffs.
+
+## Mini /mutate AST Pipeline & Baseline Remedies
+- Invoke `/mutate [files...] [--test "<cmd>"] [--max N]` to run Mini's isolated sandbox mutation engine (`src/mutesting/*`).
+- **4 Default AST Operators**: `CONDITIONAL_BOUNDARY` (`<` <-> `<=`), `EQUALITY_NEGATION` (`===` <-> `!==`), `LOGICAL_CONNECTIVE` (`&&` <-> `||`), and `RETURN_BOOLEAN` (`return true` <-> `return false`), skipping TypeScript ambient/type nodes and JSX delimiters.
+- **5 Untrustworthy Baseline Kinds (`requiredRemedyForBaseline`)**: Never treat `red` (already failing tests), `zero-tests` (0 tests executed), `timeout`, `sandbox-unfaithful`, or `infrastructure` errors as a `0%` mutation score — fix the test command or covering-test discovery first, then kill genuine `SURVIVED` mutants with boundary and negative assertions.

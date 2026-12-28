@@ -24,3 +24,14 @@ A single-stage `FROM node:latest` Dockerfile running as `root` ships compilers, 
 - `huggingface-spaces-deployment` — UID 1000 and port 7860 requirements for HF Docker Spaces.
 - `env-secrets-management` — injecting runtime secrets safely outside images.
 - `kubernetes-deployment` — running non-root images with `securityContext` in K8s.
+
+## Mini InfrastructureOptimizer & BuildEngine Audit Rules
+Check every `Dockerfile` and `docker-compose*.yml` against Mini's 8 deterministic rules (`src/optimize/InfrastructureOptimizer.ts`, `src/deployment/BuildEngine.ts`):
+1. `INFRA-BLOATED-BASE-IMAGE` (`HIGH`) — prefer `alpine`, `slim`, `distroless`, or `ubi-minimal`.
+2. `INFRA-NO-MULTI-STAGE` (`HIGH`) — separate build toolchains (`npm run build`, `mvn package`, `cargo build`) from runtime stage.
+3. `INFRA-LAYER-CACHE-INVALIDATION` (`HIGH`) — copy manifest/lockfiles and install dependencies BEFORE `COPY . .`.
+4. `INFRA-MISSING-CACHE-MOUNT` (`LOW`) — use BuildKit `--mount=type=cache` for package managers when supported.
+5. `INFRA-ROOT-CONTAINER-USER` (`MEDIUM`) — run runtime containers as non-root (`USER 1000` or `USER 10001:10001`) with writable `/tmp`.
+6. `INFRA-UNBOUND-MEMORY-LIMIT` (`HIGH`) & `INFRA-UNBOUND-CPU-LIMIT` (`MEDIUM`) — declare explicit Compose resource limits.
+7. `INFRA-MISSING-DOCKERIGNORE` (`HIGH`) — exclude `node_modules`, `.git`, `.mini`, `dist`, `.env*`, and build caches.
+8. **Port & Gradle Wrapper Hazards**: Align unprivileged `EXPOSE` (`7860` / `8080`, never `<1024` for non-root), verify `package.json` has a `start` script before `CMD ["npm", "start"]`, and use official `gradle:8.12-jdk21-alpine` builder images when `gradle-wrapper.jar` is corrupted or LFS-stripped.

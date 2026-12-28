@@ -23,3 +23,11 @@ Big-bang rewrites almost always stall, miss undocumented edge cases, and ship ne
 - `dead-code` — removing obsolete modules after strangler-fig cutovers.
 - `dependency-audit` — identifying EOL runtimes and vulnerable legacy packages.
 - `regression-guardrails` — verifying zero behavior drift across migrations.
+
+## Mini ModernizationEngine Recipes (/modernize)
+Run `/modernize` (`src/modernize/*`) to scan breaking changes and execute checkpointed upgrades (`modernization/checkpoint-YYYYMMDD`):
+- **`JAVA-JAKARTA-NAMESPACE` (`CRITICAL`)**: Migrate `javax.{servlet,persistence,validation,annotation,transaction}.*` imports and dependencies to `jakarta.*` for Spring Boot 3 / Jakarta EE 10.
+- **`SPRING-SEC-CONFIGURER-ADAPTER` (`HIGH`)**: Replace removed `WebSecurityConfigurerAdapter` subclasses with `@Bean SecurityFilterChain` and lambda DSL configuration.
+- **`JAVA-RUNTIME-BASELINE` (`HIGH`)**: Upgrade legacy Java targets to Java 21 LTS and Spring Boot `3.2+`.
+- **`ANGULARJS-MODERN-ANGULAR` (`CRITICAL`)**: Migrate `angular.module`, `$scope`, `$http`, and `$timeout` controllers incrementally to standalone Angular 18+ TypeScript components and signals/HttpClient.
+- **`NODE-ESM-MIGRATION` (`MEDIUM`)**: Transition CommonJS `require`/`module.exports` packages to `"type": "module"` ESM with explicit relative `.js` import extensions.

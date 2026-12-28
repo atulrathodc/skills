@@ -27,3 +27,7 @@ A clean release is boring, repeatable, and traceable to an exact git commit. Nev
 - `ci-cd-pipeline` — automating tagged releases and trusted publishing.
 - `monorepo-management` — coordinating multi-package workspace version bumps.
 - `deployment-verification` — verifying deployed services match the released version.
+
+## Mini ReleaseEngine (/release) SemVer & Changelog Rules
+- **SemVer Precedence (`SemVerCalculator`)**: `BREAKING CHANGE:` footer or `type!:` -> `MAJOR`; `feat:` -> `MINOR`; `fix:` / `perf:` -> `PATCH`.
+- **5-Section Changelog (`ChangelogGenerator`)**: Group commits into *Breaking Changes*, *Features*, *Bug Fixes*, *Performance Improvements*, and *Maintenance & Documentation*, verifying clean build and test gates prior to tagging.

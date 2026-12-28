@@ -24,3 +24,50 @@ A coding agent's fastest way to stall a session is launching an interactive prom
 - `agent-loop-recovery` — breaking out of stalled commands or retry loops.
 - `cli-app` — building CLIs that behave cleanly in non-TTY / CI environments.
 - `git-recovery` — recovering safely from git mistakes without destructive resets.
+
+## blocked-read-only
+⛔ Mutating tool blocked: this agent/mode is READ-ONLY. Use `Read`, `Grep`, `Glob`, `List`, or `delegate()` (if coordinator) — never modify files via `Bash`.
+
+## blocked-streak-2
+⛔ Repeated blocked-path access (`{{path}}`). That path is protected or outside your allowed workspace/delegated scope. Work strictly inside your permitted project files.
+
+## rejected-empty-command
+⚠ Empty `Bash` command rejected (often caused by truncated tool JSON). Re-issue a concise, valid `Bash(command)` or use `Read`/`Grep`/`Edit` directly.
+
+## rejected-destructive
+⛔ Destructive shell command blocked by Mini safety guard (`rm -rf`, `git reset --hard`, `git clean -fd`, force-push, or unmanaged background `nohup`). Use safe, reversible workspace operations.
+
+## scratch-script-rule
+Never drop temporary scratch scripts (`_temp-*.mjs`, `_tmp-*.py`) in the repository root. Place any transient probe under `_temp/<name>.mjs` and clean it up before `done()`.
+
+## blocked-read-only-subagent
+BLOCKED: You are a read-only RESEARCH subagent — tool '{{toolName}}' is not permitted. Use Read, Grep, Glob, or List, and deliver your findings concisely via done().
+
+## blocked-plan-mode
+BLOCKED: Plan mode is read-only — tool '{{toolName}}' is not permitted. Use read/search/list tools or plan().
+
+## blocked-readonly-streak
+BLOCKED: {{reason}}
+
+⚠ You are a read-only agent and have been blocked {{streak}} times. Use ONLY read-only tools (Read, Grep, Glob, List) on allowed project source files, or call done() with your findings.
+
+## blocked-write-streak-3
+BLOCKED: {{reason}}
+
+⛔ You have been blocked {{streak}} times. STOP trying to read or run commands. Your ONLY available action is:
+- Edit (to modify an existing file)
+- Write (to create a new file)
+Call Edit or Write NOW. Do NOT call any other tool.
+
+## blocked-write-streak-2
+BLOCKED: {{reason}}
+
+⚠ You've been blocked twice. The ONLY tools you should use now are Edit and Write. Pick a file and edit it immediately.
+
+## rejected-empty-bash
+You called Bash {{count}} times with an EMPTY or missing `command` argument.
+Do NOT call Bash with empty arguments again.
+Either:
+- pass a non-empty shell string in `command` (e.g. `{ "command": "curl -s http://localhost:3000" }`),
+- use the `browser` tool if you want to inspect the running frontend, or
+- call `done()` with a concise summary if the app is already running and verified.

@@ -4,6 +4,8 @@ description: Directives served when an agent attempts to write files via shell r
 aliases: [shell-write-policy, scope-boundary-policy]
 triggers: [shell file write, out of scope write, sed -i, echo redirect]
 allowed-tools: Write, Edit, Read
+user-invocable: false
+disable-model-invocation: true
 ---
 
 # Shell Edit & Scope Policy Directives

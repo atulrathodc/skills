@@ -31,3 +31,8 @@ Cut inference spend 50–85% and improve P95 latency without sacrificing quality
 - `context-engineering` — prefix ordering for maximum KV/prompt cache hit rates.
 - `llm-observability-and-tracing` — tracking cost per task and cache-hit ratios.
 - `inference-optimization` — self-hosted engine throughput tuning.
+
+## 5. Mini ModelOptimizer & CostGovernor Rules
+- **Complexity Scoring (`ModelOptimizer.routeTask`)**: Starts at `base = 30`; subtracts `-20` for trivial edits (typo, rename, lint, README) and `-10` for single-file unit tests; adds `+40` for architecture, concurrency/deadlocks, or security/CVE work, `+30` for DB migrations, distributed systems, or AST/compiler refactors, and `+20` when `contextTokenEstimate > 20,000`.
+- **Tier Mapping**: `TRIVIAL` / `MODERATE` -> `FAST` tier; `COMPLEX` -> `STANDARD` tier; `CRITICAL` -> `FRONTIER` tier.
+- **Spend Governance (`CostGovernor`)**: Default budget ceiling `DEFAULT_MAX_COST_USD = 10.0` with warning threshold at `70%` (`DEFAULT_WARN_RATIO = 0.7`). Pair with `ContextOptimizer` AST pruning before escalating tiers.

@@ -14,3 +14,19 @@ A frontend that "built" is not a working UI. Prove the running UI renders and it
 4. **Exercise the feature end-to-end** — the UI calls the backend; confirm the round-trip works through the real UI path. Drive the ACTUAL user interaction in the browser: fill the form, click the button, see the result render (see `frontend-backend-integration`, `http-api-testing`, `runtime-verification`).
 5. **Common "blank page" causes** — wrong asset base path, missing CORS, the page calling an API that 404s, or a JS error before render.
 6. Only `done()` when the page loads without errors AND the requested feature is usable through the UI — proven in a real browser, not just "the frontend serves".
+
+## ui-contract-directive
+For every frontend/UI deliverable, enforce visual hierarchy, consistent spacing tokens, responsive layout across desktop (`1440x900`) and mobile (`375x812`), explicit loading/empty/error states, and zero unstyled browser-default controls.
+
+## visual-defect-rubric
+`assessVisualSanity` (`src/execution/uiVisual.ts`) flags:
+- Classless raw HTML controls (`<button>`, `<input>`, `<select>`) missing styling when a CSS framework/stylesheet is active.
+- Transparent background despite solid dark/light surface intent.
+- Horizontal viewport overflow (`scrollWidth > innerWidth`).
+- HTTP `>= 400`, blank body (`< 20` chars without active `<canvas>` `>= 120x120`), Hugging Face Space sleeping/building interstitials, and uncaught console/page errors.
+
+## semantic-landmarks
+Verify presence and non-zero bounding boxes across semantic landmarks (`header`, `nav`, `main`, `footer`, `form`, `h1`, `button`, `img`).
+
+## ui-contract-live
+UI CONTRACT (verify against the REAL rendered page, not source): categories {{categories}}. Required: clear hierarchy, responsive layout, styled navigation, visually distinct controls and inputs, coherent spacing/typography, loading/error states, consistency with the project's existing design system. Must NOT contain: browser-default buttons/inputs, raw-HTML appearance, overlapping/clipped/concatenated text, or large unused layout regions. Task: {{task}}
