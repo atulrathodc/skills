@@ -57,3 +57,10 @@ Actionable instructions, checklists, and guardrails...
 - **Runtime Profiling, Resilience & Evidence**: `event-loop-and-ink-render-profiler`, `resource-budgets-and-resilience`, `unified-evidence-engine-and-confidence`, `failure-taxonomy-and-escalation`
 - **Visual Drift, Guards & Continuation**: `visual-css-drift-and-dom-metrics`, `dependency-and-port-conflict-recovery`, `clarify-ledger-and-context-anchors`, `goal-controller-and-stateful-workflows`, `remote-ssh-and-runtime-resource-leases`, `code-append-and-session-resume`
 - **Native, Mobile, Rust & Desktop Surfaces**: `mini-companion-mobile-client`, `native-swift-direct-daemon`, `mini-rs-rust-crates-architecture`, `mini-antigravity-web-and-electron-ui`
+- `animation-playground` — Interactive HTML5/CSS/WAAPI/rAF motion playground with local preview server.
+- `backend` — Minimal zero-dependency Node.js HTTP REST, health-probe, and graceful-shutdown backend playbook.
+- `scientific-research-and-discovery` — Autonomous multi-domain scientific research, literature synthesis, contradiction mining, falsifiable hypothesis generation, and innovation discovery across Physics, Math, CS/AI, Biology, Medicine, Chemistry, Materials, Climate, Engineering, and Patents.
+- `literature-review-and-citation-graphs` — PRISMA-grade systematic scientific literature search, forward/backward citation-graph snowballing, study quality grading, and BibTeX dossier curation.
+- `hypothesis-generation-and-falsification` — Formulate mechanistic, Popperian falsifiable scientific hypotheses ($H_0$ vs $H_1$) from literature anomalies and test them via discriminating predictions and experiments.
+- `cross-domain-innovation-and-prior-art` — Cross-disciplinary mechanism transfer, white-space discovery, TRIZ contradiction resolution, and academic/patent prior-art novelty auditing.
+- `computational-science-and-simulation` — Verify scientific hypotheses, physical scaling laws, chemical/biological models, and mathematical conjectures through reproducible numerical simulations and symbolic/statistical checks.

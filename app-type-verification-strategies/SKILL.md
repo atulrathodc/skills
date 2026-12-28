@@ -17,3 +17,6 @@ Match final verification strictly to the project's `AppType` (`src/execution/app
 
 ## mandatory-final-verification
 [MANDATORY FINAL VERIFICATION — this is YOUR responsibility, and it cannot be delegated further. Before calling done() you MUST produce PASSING {{categories}} evidence yourself: {{mechanism}}. Build or test output is NOT a substitute for a runtime check. The coordinator ({{workerId}}) is read-only and has no execution capacity left after you finish, so if you skip this the task CANNOT complete. Do the runtime verification in THIS run, then call done().]
+
+## protected-region-directive
+⛔ FINAL VERIFICATION BUDGET — implementation steps are exhausted, and the remaining steps are RESERVED for the mandatory verification ({{categories}}). Write/Edit are not available in this phase. Finish the verification NOW: {{mechanism}}, then call done(). Do not investigate unrelated files and do not refactor.

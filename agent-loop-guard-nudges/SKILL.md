@@ -51,3 +51,23 @@ Do not reply with text. You are executing this task autonomously — the user wi
 
 ## read-spiral-worker-plan
 ⚠ YOU ARE IN A READ-ONLY SPIRAL: after {{attempt}}/{{maxAttempts}} recovery attempts you have still made ZERO file edits. Reading more files will NOT finish this task — you already have enough context. STOP ALL investigation: do NOT call Read/Glob/List/Grep/discover/web_search/web_fetch again until you have made at least one Write or Edit. Call plan() with your concrete implementation NOW so it can be approved and executed.
+
+## web-search-unrecognized-error
+If this repeated error is a framework/library/API behavior you don't recognize from the code, search the web for it FIRST — use web_search('<error terms>') to find the canonical fix/docs, then verify against the code.
+
+## near-cap-readonly
+⚠ {{remaining}} step(s) of budget remain. You have likely gathered enough — call done() now with a concise summary of your findings. If one more read would materially change the answer, do it first, then done().
+
+## near-cap-worker
+⚠ {{remaining}} step(s) of run budget remain. Wrap up efficiently:
+- If the remaining work is MECHANICAL or repeated across many files (the same edit in several files, fixing one import everywhere, etc.), delegate it to task() subagents — each subagent runs with its OWN fresh step budget, so the total work is NOT limited by this run's remaining steps.
+- Otherwise finish the current change, run the build/test once more, and call done() with a summary of what is complete and what remains.
+
+## silent-browse-stop
+⛔ SILENT-BROWSE STOP. You have made {{streak}} read-only tool calls (Read/Glob/List/Grep) with NO text and NO done() in between — you are browsing, not answering. STOP calling read-only tools. If you have enough information for the task, call done(<summary>) with your findings NOW. If you genuinely still need one specific file, first write in prose exactly what you are looking for, then read it once.
+
+## silent-browse-nudge
+⚠ You've made {{streak}} read-only tool calls with no text in between — you appear to be browsing without converging. Synthesize what you've found so far and call done(<summary>) with your findings. If you still need information, narrate in prose what you're looking for between calls.
+
+## sequential-writes-delegate
+⚠ You've written {{writes}} files yourself sequentially. For a large multi-file build, delegate the REMAINING files/modules to task(tasks:[{id, title, description, files, allowedTools}]) — subagents run in PARALLEL, each with its own fresh step budget, so the build finishes faster and no longer eats this run's remaining steps. You can divide work into backend/services, frontend/components, and tests/verification. Otherwise continue and call done() when complete.

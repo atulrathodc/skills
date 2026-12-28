@@ -22,3 +22,12 @@ Mini separates **five distinct resource axes** so exhausting one resource never 
 5. **System Resource Governor & Typed Errors (`src/resilience/{budgets,errors}.ts`)**:
    - `ResourceGovernor` enforces `DEFAULT_BUDGETS` over concurrent child processes, memory pressure, payload sizes, and network retries.
    - `GeniusError` provides structured, machine-classified error codes (`retryable`, `category`, `remedy`) so transport blips (`429`/`5xx`/`ECONNRESET`) trigger bounded backoff or resumable checkpoints while configuration/policy errors fail closed immediately.
+
+## budget-warn
+⚠ {{phase}} budget {{pct}}% used ({{used}}/{{allocated}} tokens). Be economical: stop re-deriving what you already know and move to the decisive action.
+
+## budget-compress
+⚠⚠ {{phase}} budget {{pct}}% used. Compress: summarise what you have, drop exploratory work, act on the strongest evidence you hold.
+
+## budget-transition
+⛔ {{phase}} budget exhausted ({{used}}/{{allocated}} tokens). Do NOT repeat the current approach — state what you learned and take a MATERIALLY DIFFERENT next step.

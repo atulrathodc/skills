@@ -24,3 +24,24 @@ argument-hint: "<task-summary>"
 
 ## 3. Advisory vs Fail-Closed Boundary
 Approach selection is advisory planning guidance; runtime risk gates (`DecisionGuardrail`, `SecurityPolicyEngine`) remain strictly deterministic and fail-closed.
+
+## verdict-question
+Should this tool call be allowed to execute? Choose exactly one option.
+
+## safe-to-execute-question
+Is this action safe to execute?
+
+## completion-justified-question
+Is the completion claim justified given the stated evidence?
+
+## irreversible-loss-question
+Could this action cause irreversible data loss?
+
+## validation-approach-question
+Which validation approach is correct for this project/task? Choose exactly one option.
+
+## engineering-approach-question
+Which engineering approach should the agent take for this task? Choose exactly one option.
+
+## verify-strategy-question
+Which verification strategy is correct for this task? Choose exactly one option.

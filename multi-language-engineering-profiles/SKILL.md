@@ -46,3 +46,27 @@ You are building a **{{appType}}** using **{{framework}}**. This is a COMPLETE R
 ```
 
 Call write_file NOW with the complete file content. Do NOT explain or analyze. Do NOT use edit_file. Do NOT call run_command. Just write_file.
+
+## idiom-prompt
+**Prefer:**
+{{preferList}}
+
+**Avoid:**
+{{avoidList}}
+
+**Naming:** {{naming}}
+**Error Handling:** {{errorHandling}}
+**Concurrency:** {{concurrency}}
+**Modules:** {{modules}}
+**Visibility:** {{visibility}}
+
+## repair-prompt
+Matched diagnostics:
+{{matchedList}}
+
+## review-prompt
+Review dimensions:
+{{dimensionsList}}
+
+Score each dimension 0-100. Mark passed if score >= threshold.
+Reject code that violates language idioms (see Idioms section).

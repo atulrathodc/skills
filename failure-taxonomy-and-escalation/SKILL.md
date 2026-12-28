@@ -21,3 +21,13 @@ Mini never treats all errors with a generic "retry" loop. Every failure is deter
 
 ## 2. Environment-Aware Recovery Identity
 - `recoveryKey` folds the active `capabilityFingerprint(blockingCapabilities)` into the failure identity so if an operator boots a missing simulator or installs a missing SDK mid-session, the recovery bound resets cleanly instead of killing a newly completable task.
+
+## rca-directive
+⛔ Bounded diagnosis exhausted for this failure ({{fpId}}, class {{fpClass}}) after {{maxCycles}} cycles. Stop broad investigation and report a STRUCTURED RCA now:
+  • Observed failure: {{detail}}
+  • Evidence: {{evidence}}
+  • Suspected subsystem: {{suspectedSubsystem}}
+  • Files inspected: {{filesInspected}}
+  • Attempted fix: (what you tried, or "none")
+  • Remaining uncertainty: (what you still cannot determine, and what evidence would settle it)
+{{classGuidance}}

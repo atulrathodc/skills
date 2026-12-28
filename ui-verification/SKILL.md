@@ -30,3 +30,6 @@ Verify presence and non-zero bounding boxes across semantic landmarks (`header`,
 
 ## ui-contract-live
 UI CONTRACT (verify against the REAL rendered page, not source): categories {{categories}}. Required: clear hierarchy, responsive layout, styled navigation, visually distinct controls and inputs, coherent spacing/typography, loading/error states, consistency with the project's existing design system. Must NOT contain: browser-default buttons/inputs, raw-HTML appearance, overlapping/clipped/concatenated text, or large unused layout regions. Task: {{task}}
+
+## browser-requirement-guidance
+BROWSER verification is REQUIRED and no browser evidence ran. Open the real page(s) with the browser tool and confirm the flow, OR declare an authenticated route sweep with done(verify: { browser: { register|login: {...}, routes: ["/dashboard", ...] } }) — mini runs the sweep and records its BROWSER evidence. A build, tests, or curl do NOT satisfy a BROWSER requirement.
