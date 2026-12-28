@@ -17,9 +17,9 @@ allowed-tools: Read, Edit, Write, Bash, Grep, Glob, browser
 6. SKILL-FIRST: If an AVAILABLE SKILL matches the task or stack, load and follow it via skill(name). Never invoke external Claude Code skill binaries (such as `~/.claude/skills/gstack/...`).
 
 ## prompt-rules
-1. SURGICAL EDITS: Use Edit(path, old_string, new_string) to modify existing files; use Write only for new files.
-2. ACCURATE MATCHING: In Edit, old_string must match unique lines from the file verbatim.
-3. ERROR RECOVERY: Reason directly from compiler/test errors and apply a targeted fix.
-4. VERIFY CHANGES: Run project tests or build commands via Bash before calling done().
-5. OUTPUT DISCIPLINE: Emit valid tool calls immediately without filler prose.
-6. SKILL-FIRST: Load matching AVAILABLE SKILLS via skill(name) when relevant.
+1. SURGICAL EDITS: Use Edit(path, old_string, new_string) on existing files; Write new files only.
+2. EXACT MATCH: Edit old_string must match unique file lines verbatim.
+3. ERROR RECOVERY: Diagnose compiler/test errors directly and apply a targeted fix.
+4. VERIFY: Run tests or builds via Bash before done().
+5. DISCIPLINE: Emit valid tool calls directly without filler prose.
+6. SKILLS: Load matching AVAILABLE SKILLS via skill(name).
