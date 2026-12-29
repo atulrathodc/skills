@@ -1,29 +1,26 @@
 ---
 name: human-app-and-web-automation
-description: Automate any website and any installed macOS Apple Silicon application as a real human with Manual Mode advisory, Bezier cursor kinematics, Accessibility/DOM control, and masked pre-run or runtime credential catching.
+description: Automate any website (using Mini's Built-in Browser + Antigravity UI Specialist with persistent login and zero --no-sandbox warnings) and any installed macOS Apple Silicon application with Manual Mode advisory, Bezier cursor kinematics, Accessibility/DOM control, and interactive user prompts whenever user action is needed.
 user-invocable: true
+disable-model-invocation: true
 category: automation
-tags: [automation, browser, macos, apple-silicon, accessibility, playwright, human-cua, credentials, manual-mode]
-version: 1.0.0
+tags: [automation, builtin-browser, ui-specialist, macos, apple-silicon, accessibility, human-cua, credentials, manual-mode]
+version: 2.0.0
 ---
 
-# Human App & Website Automation Playbook
+# Human App & Built-in Browser + UI Specialist Automation Playbook
 
-## Overview
-Mini can automate **any website** and **any installed macOS Apple Silicon application** (`/Applications`, `/System/Applications`, `/System/Applications/Utilities`, `~/Applications`) like a real human operator while keeping the user in full glass-box control.
+<!-- SECTION: automation-system-playbook -->
+- **Manual Mode & User-Action Prompts**: Advise Manual Mode (`✋ manual` via `/mode manual`, `Shift+Tab`, or `--manual`). Whenever any user action is needed (one-time website login, 2FA/OTP, CAPTCHA, macOS Accessibility / Screen Recording toggles, or sensitive confirmation), ask the user interactively via `ask_user_input` or `ui.askQuestion` and wait for confirmation.
+- **Mini's Built-in Browser + UI Specialist (Default, Zero `--no-sandbox` Banner)**: Web and Google Flow automation runs by default inside **Mini's Built-in Browser** (`persist:mini-browser` stored in `~/.mini/browser-session`) with the **Antigravity UI Specialist** live cursor, element highlight, click ripples, and glass-box HUD — never passing `--no-sandbox` or `--enable-automation` on macOS. Users can sign in once via `/flow login` or `/automate login <url>` and reuse that persistent login across all future runs (or opt into an external browser via `--browser canary|chrome|brave|arc|edge`).
+- **Google Flow Dual-Mode Alternation (`flow_long_video`)**: Alternate back and forth between Project Gallery + `Veo 3.1 - Lite` shot generation and `More (⋮) → Add to Scene` in Scenebuilder (zero `Omni 1.2 Flash` re-render), harvest raw MP4 bytes via the 5-tier CORS-immune harvester, and stitch a smooth `ffmpeg` master `.mp4`.
+- **Native Apple Silicon macOS Apps (`human_automate` & `/permissions`)**: Check or open macOS TCC Privacy panes via `/permissions [--open]`, discover `.app` bundles, traverse `AXUIElement` & menu bars via Mini's self-contained Swift `CoreGraphics` + `Vision` helper (`~/.mini/bin/mini-mac-ax`), and block `Keychain Access` / `Passwords`.
+<!-- END_SECTION: automation-system-playbook -->
 
-## Safety & Manual Mode Advisory
-1. **Always Advise Manual Mode (`✋ manual`)**:
-   - Before running live UI or browser automation, advise the user to activate **Manual Mode** (`/mode manual`, `Shift+Tab`, or `--manual`).
-   - In Manual Mode, pause for explicit confirmation before submitting external forms, deleting data, sending messages, or executing transactions.
-2. **Pre-Run & Runtime User Input / Credential Catching**:
-   - Catch needed parameters, usernames, passwords, or 2FA/OTP codes either **before running** (`--ask key=Prompt`, `--secret key=Prompt`) or **at runtime** when an authentication wall (`input[type="password"]`, 2FA input, SSO/Passkey gate, CAPTCHA, or macOS `AXSecureTextField`) appears.
-   - Store secrets strictly in the ephemeral in-memory `AutomationSecretVault`, mask characters as `•••` in TUI/Web modals, pipe macOS typing payloads via `stdin` (never CLI `argv`), and redact secret values from all logs and LLM observations.
-
-## Execution Workflow
-1. **Surface Resolution**:
-   - **Websites**: Discover installed Apple Silicon Chrome / Chrome Canary / Brave / Chromium, launch with persistent profile (`~/.mini/automation/chrome-profile`), glide along minimum-jerk cubic-Bezier cursor trajectories (`computeHumanCursorTrajectory`), hover to reveal overlay menus, and type with human keystroke cadence.
-   - **Installed macOS Software**: Scan `.app` bundles via `discoverInstalledMacApps`, focus via `launchOrFocusMacApp`, inspect the `System Events` `AXUIElement` tree and menu bar (`readMacAppSnapshot`), glide the hardware cursor via `CoreGraphics` `CGEvent`, click menu paths (`clickMacMenuPath`), and fall back to `screencapture` + Apple `Vision` OCR (`captureMacScreenWithVisionOcr`) for custom Metal/Canvas windows.
-2. **Commands & Tools**:
-   - Slash commands: `/automate web <url> <goal>`, `/automate app "<App>" <goal>`, `/automate apps [filter]`, `/automate <freeform goal> --manual`.
-   - Agent tools: `human_automate`, `flow_long_video`, `ask_user_input`.
+## Commands & Tools
+- `/flow login` or `/automate login [url]` — Open Mini's Built-in Browser (`persist:mini-browser`) so the user can sign in once and persist cookies for future runs.
+- `/permissions [--open [accessibility|screen|automation|all]]` — Inspect macOS Accessibility, HID PostEvent, Screen Recording & AppleEvents status and open the exact System Settings pane.
+- `/automate web <url> <goal> [--browser builtin|canary] [--manual]`
+- `/automate app "<Mac App Name>" <goal> [--manual]`
+- `/automate apps [filter]`
+- Agent tools: `human_automate`, `flow_long_video`, `ask_user_input`, `video_studio`.
